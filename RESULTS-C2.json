@@ -1,0 +1,280 @@
+{
+ "prereg_sha256": "796abca04419b4b2ee6ab2cf36c9eb7a82df764abb5369b8b5e7eeeed81ccb3d",
+ "files": {
+  "prose": {
+   "orig_bytes": 19946,
+   "orig_sha256": "22b406fcc84d912e56910946f072f5cb1ec720326a7c88694b7885aef7f0d718",
+   "gzip_bytes": 8966,
+   "xz_bytes": 8708,
+   "zstd_bytes": 8604,
+   "jz_bytes": 4153,
+   "jz_header_bytes": 14,
+   "bpb": {
+    "gzip": 3.596109495638223,
+    "xz": 3.492630101273438,
+    "zstd": 3.450917477188409,
+    "jz": 1.6656973829339217,
+    "jz_with_model": 35887.50947558408
+   },
+   "ratio": {
+    "gzip": 2.2246263662725854,
+    "xz": 2.2905374368396876,
+    "zstd": 2.3182240818224082,
+    "jz": 4.80279316156995,
+    "jz_with_model": 0.00022291878474996343
+   },
+   "jz_vs_xz_bytes_saved_frac": 0.523082223242995,
+   "jz_beats_xz": true,
+   "roundtrip_ok": true,
+   "baselines_roundtrip_ok": true,
+   "table_chain_equal": true,
+   "time": {
+    "compress_wall_s": 1523.9260861659968,
+    "compress_cpu_s": 861.624961,
+    "decompress_wall_s": 1011.1937542090018,
+    "decompress_cpu_s": 874.47736,
+    "model_load_s": [
+     0.41169745799925295,
+     0.4751373750041239
+    ],
+    "compress_peak_rss_bytes": 270368768,
+    "decompress_peak_rss_bytes": 283623424,
+    "mlx_peak_memory_bytes": [
+     107061436,
+     107045052
+    ],
+    "loadavg_end": [
+     [
+      35.22216796875,
+      34.337890625,
+      33.95361328125
+     ],
+     [
+      39.02099609375,
+      47.86083984375,
+      40.71240234375
+     ]
+    ],
+    "baseline_compress_s": {
+     "gzip": 0.015373124999314314,
+     "xz": 0.06606099999771686,
+     "zstd": 0.07734970800083829
+    }
+   },
+   "gap": {
+    "measured_bpb": 1.6656973829339217,
+    "ideal_model_bpb_vocab": 1.6597722648737812,
+    "ideal_model_bpb_256": 1.6597719815254008,
+    "coding_overhead_bpb": 0.005925401408520825,
+    "header_bpb": 0.005615160934523212,
+    "eval_protocol_bpb_on_file": 1.7182208606989906,
+    "reference_stream": "stream_3",
+    "reference_light_bpb": 1.7913127028549947,
+    "measured_minus_light": -0.125615319921073
+   },
+   "overlap": {
+    "bytes": 19946,
+    "shingles": 19915,
+    "shingles_present": 82,
+    "covered_bytes": 423,
+    "covered_frac": 0.02120725960092249,
+    "longest_present_run": 48,
+    "longest_shared_substring_upper_bound_bytes": 79,
+    "sha256": "22b406fcc84d912e56910946f072f5cb1ec720326a7c88694b7885aef7f0d718"
+   }
+  },
+  "code": {
+   "orig_bytes": 19994,
+   "orig_sha256": "dd7e73ae6c97301fb43763fc9e43e567aa2868a0998158901b8c1cfcd140926e",
+   "gzip_bytes": 4492,
+   "xz_bytes": 4432,
+   "zstd_bytes": 4358,
+   "jz_bytes": 2845,
+   "jz_header_bytes": 14,
+   "bpb": {
+    "gzip": 1.797339201760528,
+    "xz": 1.77333199959988,
+    "zstd": 1.7437231169350804,
+    "jz": 1.1383415024507353,
+    "jz_with_model": 35800.83024907472
+   },
+   "ratio": {
+    "gzip": 4.451024042742653,
+    "xz": 4.511281588447654,
+    "zstd": 4.58788435061955,
+    "jz": 7.027768014059754,
+    "jz_with_model": 0.0002234585048542767
+   },
+   "jz_vs_xz_bytes_saved_frac": 0.35807761732851984,
+   "jz_beats_xz": true,
+   "roundtrip_ok": true,
+   "baselines_roundtrip_ok": true,
+   "table_chain_equal": true,
+   "time": {
+    "compress_wall_s": 839.9107268329972,
+    "compress_cpu_s": 869.188887,
+    "decompress_wall_s": 378.8098949159976,
+    "decompress_cpu_s": 504.29861,
+    "model_load_s": [
+     0.6142184159980388,
+     0.20987304099980975
+    ],
+    "compress_peak_rss_bytes": 270663680,
+    "decompress_peak_rss_bytes": 321470464,
+    "mlx_peak_memory_bytes": [
+     107061436,
+     107061436
+    ],
+    "loadavg_end": [
+     [
+      21.74169921875,
+      23.29150390625,
+      29.3271484375
+     ],
+     [
+      26.88427734375,
+      24.16650390625,
+      27.32275390625
+     ]
+    ],
+    "baseline_compress_s": {
+     "gzip": 0.015205332998448284,
+     "xz": 0.03310749999945983,
+     "zstd": 0.0520482499996433
+    }
+   },
+   "gap": {
+    "measured_bpb": 1.1383415024507353,
+    "ideal_model_bpb_vocab": 1.1325783922284867,
+    "ideal_model_bpb_256": 1.132578350156281,
+    "coding_overhead_bpb": 0.005763152294454343,
+    "header_bpb": 0.005601680504151245,
+    "eval_protocol_bpb_on_file": 1.26555097213151,
+    "reference_stream": "stream_5",
+    "reference_light_bpb": 1.0333596276418828,
+    "measured_minus_light": 0.10498187480885246
+   },
+   "overlap": {
+    "bytes": 19994,
+    "shingles": 19963,
+    "shingles_present": 1058,
+    "covered_bytes": 3418,
+    "covered_frac": 0.1709512853856157,
+    "longest_present_run": 72,
+    "longest_shared_substring_upper_bound_bytes": 103,
+    "sha256": "dd7e73ae6c97301fb43763fc9e43e567aa2868a0998158901b8c1cfcd140926e"
+   }
+  },
+  "technical": {
+   "orig_bytes": 19962,
+   "orig_sha256": "0e515941a94efc4897b0c245f26f4b2fadc28e3f9007c7a092cd9cda82e17c92",
+   "gzip_bytes": 7208,
+   "xz_bytes": 6860,
+   "zstd_bytes": 6930,
+   "jz_bytes": 3279,
+   "jz_header_bytes": 14,
+   "bpb": {
+    "gzip": 2.8886885081655143,
+    "xz": 2.7492235246969243,
+    "zstd": 2.777276825969342,
+    "jz": 1.3140967838893898,
+    "jz_with_model": 35858.39454964433
+   },
+   "ratio": {
+    "gzip": 2.7694228634850164,
+    "xz": 2.909912536443149,
+    "zstd": 2.8805194805194807,
+    "jz": 6.087831655992681,
+    "jz_with_model": 0.0002230997818076981
+   },
+   "jz_vs_xz_bytes_saved_frac": 0.5220116618075802,
+   "jz_beats_xz": true,
+   "roundtrip_ok": true,
+   "baselines_roundtrip_ok": true,
+   "table_chain_equal": true,
+   "time": {
+    "compress_wall_s": 431.1080857909983,
+    "compress_cpu_s": 487.785064,
+    "decompress_wall_s": 391.67546754200157,
+    "decompress_cpu_s": 488.730571,
+    "model_load_s": [
+     0.25637383299908834,
+     0.2211715000012191
+    ],
+    "compress_peak_rss_bytes": 320978944,
+    "decompress_peak_rss_bytes": 319750144,
+    "mlx_peak_memory_bytes": [
+     107061436,
+     107061436
+    ],
+    "loadavg_end": [
+     [
+      37.21435546875,
+      29.82275390625,
+      28.25146484375
+     ],
+     [
+      26.1376953125,
+      28.6611328125,
+      28.3896484375
+     ]
+    ],
+    "baseline_compress_s": {
+     "gzip": 0.026172000001679407,
+     "xz": 0.05477904199869954,
+     "zstd": 0.06324033299824805
+    }
+   },
+   "gap": {
+    "measured_bpb": 1.3140967838893898,
+    "ideal_model_bpb_vocab": 1.3085104937131158,
+    "ideal_model_bpb_256": 1.3085104833142058,
+    "coding_overhead_bpb": 0.0055863005751839445,
+    "header_bpb": 0.005610660254483518,
+    "eval_protocol_bpb_on_file": 1.4222363473017443,
+    "reference_stream": "stream_4",
+    "reference_light_bpb": 1.4601147253924867,
+    "measured_minus_light": -0.14601794150309688
+   },
+   "overlap": {
+    "bytes": 19962,
+    "shingles": 19931,
+    "shingles_present": 354,
+    "covered_bytes": 1562,
+    "covered_frac": 0.07824867247770764,
+    "longest_present_run": 41,
+    "longest_shared_substring_upper_bound_bytes": 72,
+    "sha256": "0e515941a94efc4897b0c245f26f4b2fadc28e3f9007c7a092cd9cda82e17c92"
+   }
+  }
+ },
+ "smoke": {
+  "bytes": 2048,
+  "jz_bytes": 489,
+  "bits_per_byte": 1.91015625,
+  "roundtrip_ok": true,
+  "table_chain_equal": true
+ },
+ "light_eval": {
+  "stream_1": 1.3655086563743457,
+  "stream_2": 1.4814472406989825,
+  "stream_3": 1.7913127028549947,
+  "stream_4": 1.4601147253924867,
+  "stream_5": 1.0333596276418828
+ },
+ "light_eval_macro_bpb": 1.4263485905925382,
+ "model_bytes": 89472380,
+ "verdict": {
+  "roundtrip_all_ok": true,
+  "jz_beats_xz_files": 3,
+  "scientific_claim": true,
+  "total": {
+   "orig_bytes": 59902,
+   "gzip_bytes": 20666,
+   "xz_bytes": 20000,
+   "zstd_bytes": 19892,
+   "jz_bytes": 10277,
+   "jz_with_model_bytes": 89482657
+  }
+ }
+}

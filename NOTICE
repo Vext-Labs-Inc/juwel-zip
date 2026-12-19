@@ -1,0 +1,4 @@
+JUWEL-zip
+Copyright 2026 Vext Labs
+
+This repository contains no third-party text. The test corpus is downloaded by c2_corpus.py from its original sources (Project Gutenberg, the MLX repository under the MIT license, and the RFC Editor), each under its own terms.

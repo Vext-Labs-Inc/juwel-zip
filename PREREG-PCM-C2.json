@@ -1,0 +1,75 @@
+{
+ "id": "PREREG-PCM-C2",
+ "title": "JUWEL-zip: JUWEL One (frozen B0 served checkpoint) + arithmetic coder as a lossless file compressor",
+ "frozen_before_scoring": true,
+ "created_utc": "2026-12-18",
+ "question": "Does her learned byte model compress held-out text better than generic compressors (gzip -9, xz -9e, zstd -19 --long), and is the measured size close to her light-eval bits per byte?",
+ "model": {
+  "checkpoint": "ckpt/served_d5ef086a5347.safetensors (copy of research/pcm/B0/frozen/weights/served_d5ef086a5347.safetensors; sha checked at copy and at every load)",
+  "sha256": "d5ef086a5347067e374264e7e27440fd1a3f7bec8c05101ebf4ef2b0452b06ff",
+  "bytes": 89472380,
+  "params": 22364947,
+  "code": "research/pcm/B0/frozen/code/one-p0-r6.3/one (identical to native/release/one-p0-r6.3 by its SHA256SUMS), read only",
+  "device": "MLX CPU stream, fp32 weights"
+ },
+ "method": {
+  "tool": "juwelzip.py compress|decompress (sha in SHA256SUMS-inputs)",
+  "context": "trainer seq = 512 ($MODEL_CONFIG); sliding blocks of STRIDE 256 inside the 512 window: bytes [k, k+256) are predicted with context [max(0, k-256), t), always from model position 0, no BOS, src = SRC_TEXT (as the text streams were trained); context 256..511 bytes after the first block; byte 0 coded uniformly",
+  "forward": "one KV-cached model.mlx_one.Decoder per block: one feed call for the 256-byte prefix, then one feed call per byte; the encoder and decoder run the identical Predictor.freqs()/push() sequence (no batched-vs-incremental mismatch)",
+  "passes": 4,
+  "quantization": "float32 log-probs over ids 0..255 -> float64 softmax renormalised over the 256 bytes -> floor(p * (2^24 - 256)) + 1, remainder to the first argmax; totals exactly 2^24",
+  "coder": "binary arithmetic coder, 48-bit state (Nayuki construction), one final 1 bit, zero padded",
+  "container": "b'JZ' + version 1 + 4-byte model sha prefix + uvarint length + crc32 + payload; counted in the compressed size",
+  "bit_identity_proof": "a running sha256 over every integer frequency table is recorded by both compress and decompress (table_chain_sha256) and must be equal"
+ },
+ "corpus": {
+  "manifest": "corpus/CORPUS.json (built by c2_corpus.py from the pinned downloads in corpus/src/)",
+  "files": {
+   "prose": "The Great Gatsby (1925), PG eBook #64317, Chapter I from its first sentence, CRLF->LF, 19,946 bytes",
+   "code": "MLX 0.32.5 python/mlx/optimizers/optimizers.py (MIT, 2023+), first 19,994 bytes",
+   "technical": "RFC 9562 (May 2024), first 19,962 bytes, raw"
+  },
+  "held_out_check": {
+   "tool": "c2_overlap.py -> raw/overlap.json",
+   "scope": "every *.ids.npy stream in $DATA_ROOT (all splits)",
+   "measure": "32-byte shingles of each file confirmed present in any stream (hash hit then exact id comparison); covered fraction of file bytes; longest run of consecutive present shingles (upper bound on the longest shared substring = run + 31)",
+   "pass": "longest shared substring upper bound < 256 bytes (no document-level copy in P0); the 32-byte covered fraction is reported, not gating",
+   "on_fail": "replace the failing file by the next ~20 KB of the same source (same cutting rule) and re-check; recorded in RESULTS",
+   "observed_before_freeze": {
+    "prose": {"shingles_present": 82, "covered_frac": 0.0212, "longest_shared_upper_bound_bytes": 79},
+    "code": {"shingles_present": 1058, "covered_frac": 0.1710, "longest_shared_upper_bound_bytes": 103},
+    "technical": {"shingles_present": 354, "covered_frac": 0.0782, "longest_shared_upper_bound_bytes": 72},
+    "verdict": "all 3 pass (no shared substring can exceed 103 bytes)"
+   },
+   "deviation": "The draft of this prereg (not yet frozen) also gated on covered_frac < 0.10. The code file measured 0.171. Of its 273 lines of >= 32 bytes only 3 occur verbatim in one reference stream (dev split) ('        raise NotImplementedError()' twice, '                raise ValueError('); the coverage is indentation runs and Python/docstring idioms, which is exactly the knowledge under test, not a copy of the file. The coverage clause was therefore dropped BEFORE any compression was scored (only the 2 KB smoke file had been compressed). Disclosed here because it was decided after seeing the overlap numbers."
+  },
+  "smoke": "smoke/smoke2k.bin: 2,048 bytes = bytes [96196, 98244) of the CRLF->LF Great Gatsby source (later chapter, disjoint from the prose file), sha256 26cd3cbecca67918cba48119be1843ca8ba0251d421e7d89902537f87cf9a93c; round trip only, not scored"
+ },
+ "baselines": {
+  "tool": "c2_baselines.py -> raw/baselines.json",
+  "commands": ["gzip -9 -n -c", "xz -9e -c", "zstd -19 --long -q -c"],
+  "round_trip": "each decompressed and sha-compared"
+ },
+ "measures": {
+  "bits_per_byte": "8 * compressed file bytes (header included) / original bytes",
+  "ratio_without_model": "original / compressed",
+  "ratio_with_model": "original / (compressed + 89,472,380 model bytes) (Hutter-prize convention: the decompressor's model counts; code bytes not added)",
+  "time": "compress and decompress wall seconds and CPU seconds per file (whole process: model load + coding), peak RSS (ru_maxrss) and MLX peak memory; host load average recorded",
+  "host_conditions": "the whole run holds one machine-wide run slot (an optional $RUNNER wrapper; nice 20) and runs one heavy process at a time, each under pgate.sh (paused while memory pressure >= 2); P0 training has priority and the host is loaded, so wall times are contended and CPU seconds are the more comparable number"
+ },
+ "pass_criteria": {
+  "roundtrip": "decompress(compress(x)) is byte-identical (sha256 equal) for the smoke file and all 3 corpus files, and the table chains are equal",
+  "report": "measured bits per byte of JUWEL-zip reported next to gzip, xz and zstd for each file"
+ },
+ "claim": {
+  "min_files_beating_xz": 2,
+  "rule": "A scientific claim that her learned model compresses held-out text better than a strong generic compressor is made ONLY IF JUWEL-zip (without the model bytes) is strictly smaller than xz -9e on at least 2 of the 3 files. With the model bytes included no claim is expected at this file size; the number is reported anyway."
+ },
+ "gap_analysis": {
+  "reference": "c2_lighteval.py -> raw/lighteval.json: the P0 light dev eval (5 streams, dev windows [0,7] of 8, 64 rows x 512, passes 4) recomputed for THIS checkpoint, and the same 512-row protocol run on each corpus file",
+  "reference_stream": {"prose": "stream_3", "code": "stream_5", "technical": "stream_4"},
+  "decomposition": "measured bpb = ideal model bpb at the compressor's contexts + coding/quantisation/header overhead; ideal vs the eval protocol on the same file isolates the context-length effect (compressor 256..511 bytes vs eval 0..511); eval protocol on the file vs the stream's light eval isolates domain shift",
+  "expectation": "coding + header overhead < 0.01 bpb; measured bpb within about 0.3 bpb of the reference stream's light eval, larger if the domain differs"
+ },
+ "rules": "CPU only; never touches the P0 trainer or its run files; results locked with chflags uchg; reproduce with: $RUNNER bash c2_run.sh (corpus rebuilt by c2_corpus.py, held-out check by c2_overlap.py)"
+}

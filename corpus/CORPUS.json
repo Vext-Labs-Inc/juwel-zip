@@ -1,0 +1,38 @@
+{
+ "cap_bytes": 20000,
+ "files": {
+  "prose": {
+   "file": "pg64317.txt",
+   "url": "https://www.gutenberg.org/cache/epub/64317/pg64317.txt",
+   "what": "F. Scott Fitzgerald, The Great Gatsby (1925), Project Gutenberg eBook #64317 (public domain in the US since 2021); Chapter I from its first sentence. Overlap with the training data was checked.",
+   "prep": "CRLF -> LF; start at the line 'In my younger and more vulnerable years'; cut at the last LF <= CAP",
+   "source_bytes": 306553,
+   "source_sha256": "ce760ec377accd352b41bb8f64504a72d7aa18ab3afb42ded2b56cecacf29e35",
+   "bytes": 19946,
+   "sha256": "22b406fcc84d912e56910946f072f5cb1ec720326a7c88694b7885aef7f0d718",
+   "path": "corpus/prose.bin"
+  },
+  "code": {
+   "file": "mlx-0.32.5-optimizers.py",
+   "url": "https://github.com/ml-explore/mlx/blob/v0.32.5/python/mlx/optimizers/optimizers.py",
+   "what": "MLX 0.32.5 python/mlx/optimizers/optimizers.py (MIT, Apple; MLX first released Dec 2023), copied from the installed wheel",
+   "prep": "from byte 0; cut at the last LF <= CAP",
+   "source_bytes": 36429,
+   "source_sha256": "a649eeb65133d1a21eec61ab83529badd0ec50938ee6476b1e59f7ee36def1f2",
+   "bytes": 19994,
+   "sha256": "dd7e73ae6c97301fb43763fc9e43e567aa2868a0998158901b8c1cfcd140926e",
+   "path": "corpus/code.bin"
+  },
+  "technical": {
+   "file": "rfc9562.txt",
+   "url": "https://www.rfc-editor.org/rfc/rfc9562.txt",
+   "what": "RFC 9562, Universally Unique IDentifiers (UUIDs), May 2024 (IETF Trust; freely redistributable); mixed prose, ASCII tables/diagrams, hex, page headers and form feeds",
+   "prep": "raw bytes from byte 0 (UTF-8 BOM kept); cut at the last LF <= CAP",
+   "source_bytes": 114638,
+   "source_sha256": "041870106b8701d9fa9261dcbc1679a6b7ab18cb179b37b69d7232431eac8042",
+   "bytes": 19962,
+   "sha256": "0e515941a94efc4897b0c245f26f4b2fadc28e3f9007c7a092cd9cda82e17c92",
+   "path": "corpus/technical.bin"
+  }
+ }
+}
